@@ -98,11 +98,14 @@ def tambah_pengeluaran(data_pengeluaran, kategori, nominal):
     Return:
         Total terbaru pada kategori tersebut setelah ditambah.
     """
-
+    data_pengeluaran[kategori] += nominal
+    return data_pengeluaran[kategori]
 
 
 def hitung_total_semua(data_pengeluaran):
     """Hitung total seluruh pengeluaran dari semua kategori."""
+    return sum(data_pengeluaran.values())
+
 
 # ==============================================================================
 # section 3
