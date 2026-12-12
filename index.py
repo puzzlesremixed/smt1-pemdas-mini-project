@@ -35,10 +35,58 @@ def pilih_menu_utama(daftar_kategori):
         - "RINGKASAN" jika user ingin melihat laporan pengeluaran.
         - "KELUAR" jika user ingin menutup aplikasi.
     """
+    jumlah_kategori = len(daftar_kategori)
+    opsi_ringkasan = jumlah_kategori + 1
+    opsi_keluar = 0
+
+    print("\n=== PENCATAT PENGELUARAN BULANAN ===")
+    print("Mau catat pengeluaran kategori apa?")
+
+    nomor = 1
+    for nama_kategori in daftar_kategori:
+        print(f"  {nomor}. {nama_kategori}")
+        nomor += 1
+
+    print("  ---")
+    print(f"  {opsi_ringkasan}. Lihat ringkasan pengeluaran")
+    print(f"  {opsi_keluar}. Keluar")
+
+    while True:
+        try:
+            pilihan = int(input("\nPilih nomor menu: ").strip())
+
+            if pilihan == opsi_keluar:
+                return "KELUAR"
+            if pilihan == opsi_ringkasan:
+                return "RINGKASAN"
+            if pilihan >= 1 and pilihan <= jumlah_kategori:
+                index_kategori = pilihan - 1
+                return daftar_kategori[index_kategori]
+
+            print(f"Pilihan tidak tersedia. Masukkan angka 0 sampai {opsi_ringkasan}.")
+        except ValueError:
+            print("Input harus berupa angka, coba lagi.")
 
 
 def input_nominal_pengeluaran(nama_kategori):
     """Minta input nominal pengeluaran dan pastikan berada di batas wajar."""
+    while True:
+        try:
+            teks_input = input(f"Masukkan pengeluaran untuk '{nama_kategori}' (Rp): ").strip()
+            nominal = int(teks_input)
+
+            if nominal < BATAS_MINIMAL:
+                print(f"Nominal tidak boleh 0 atau minus. Minimal {format_rupiah(BATAS_MINIMAL)}.")
+                continue
+
+            if nominal > BATAS_MAKSIMAL:
+                print(f"Nominal terlalu besar. Maksimal {format_rupiah(BATAS_MAKSIMAL)}.")
+                continue
+
+            return nominal
+        except ValueError:
+            print("Masukkan angka bulat (tanpa titik/huruf), contoh: 25000.")
+
 
 # ==============================================================================
 # section 2
