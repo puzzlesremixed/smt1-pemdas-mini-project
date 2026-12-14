@@ -24,7 +24,7 @@ def buat_data_awal(daftar_kategori):
 
 
 # ==============================================================================
-# section 1
+# Bagian 1 : Capestrano Rodriques Satria Lawe Liu
 # ==============================================================================
 
 def pilih_menu_utama(daftar_kategori):
@@ -89,7 +89,7 @@ def input_nominal_pengeluaran(nama_kategori):
 
 
 # ==============================================================================
-# section 2
+# Bagian 2 : Terkii Wamang
 # ==============================================================================
 
 def tambah_pengeluaran(data_pengeluaran, kategori, nominal):
@@ -108,14 +108,55 @@ def hitung_total_semua(data_pengeluaran):
 
 
 # ==============================================================================
-# section 3
+# Bagian 3 : Vanya Namira Aisyah
 # ==============================================================================
 
 def tampilkan_ringkasan(data_pengeluaran, daftar_kategori):
     """Tampilkan rincian pengeluaran tiap kategori beserta total keseluruhannya."""
+    total_semua = hitung_total_semua(data_pengeluaran)
+
+    print("\n========================================")
+    print("       RINGKASAN PENGELUARAN BULANAN    ")
+    print("========================================")
+
+    for kategori in daftar_kategori:
+        jumlah = data_pengeluaran[kategori]
+
+        if total_semua > 0:
+            persen = (jumlah / total_semua) * 100
+        else:
+            persen = 0
+
+        persen_bulat = round(persen, 1)
+        rupiah = format_rupiah(jumlah)
+        print(f"- {kategori}: {rupiah} ({persen_bulat}%)")
+
+    print("----------------------------------------")
+    print(f"TOTAL SEMUA: {format_rupiah(total_semua)}")
+    print("========================================")
 
 def main():
     """Fungsi utama untuk menjalankan alur aplikasi secara berulang."""
+    data_pengeluaran = buat_data_awal(KATEGORI_PENGELUARAN)
+
+    while True:
+        pilihan = pilih_menu_utama(KATEGORI_PENGELUARAN)
+
+        if pilihan == "KELUAR":
+            print("\nOke, catatan selesai. Sampai jumpa!")
+            break
+
+        if pilihan == "RINGKASAN":
+            tampilkan_ringkasan(data_pengeluaran, KATEGORI_PENGELUARAN)
+            continue
+
+        nominal = input_nominal_pengeluaran(pilihan)
+        total_kategori = tambah_pengeluaran(data_pengeluaran, pilihan, nominal)
+
+        print(
+            f"Berhasil dicatat! +{format_rupiah(nominal)} ke '{pilihan}' "
+            f"(Total '{pilihan}': {format_rupiah(total_kategori)})."
+        )
 
 if __name__ == "__main__":
     try:
