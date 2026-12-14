@@ -9,6 +9,8 @@ KATEGORI_PENGELUARAN = (
 BATAS_MINIMAL = 1
 BATAS_MAKSIMAL = 1_000_000_000
 
+# test 
+
 # shared functions
 def format_rupiah(nominal):
     """Ubah angka -> format mata uang Rupiah (contoh: 25000 -> Rp 25.000)."""
